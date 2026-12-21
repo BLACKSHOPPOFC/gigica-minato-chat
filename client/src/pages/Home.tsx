@@ -12,6 +12,7 @@ type Message = {
 const MESSAGE_RE = /^(\d{2}\/\d{2}\/\d{4}) (\d{2}:\d{2}) - (?:(MINATO|[^:]+): )?(.*)$/;
 const FAVORITES_KEY = "gigica-minato-favorites";
 const ASSET_BASE = import.meta.env.BASE_URL;
+const CHAT_NAME = "Gigica";
 
 function parseConversation(raw: string): Message[] {
   const messages: Message[] = [];
@@ -25,7 +26,7 @@ function parseConversation(raw: string): Message[] {
         id: messages.length,
         date,
         time,
-        sender: sender === "MINATO" ? "MINATO" : sender ? "Gigica" : "Sistema",
+        sender: sender === "MINATO" ? "MINATO" : sender ? CHAT_NAME : "Sistema",
         text,
       };
     } else if (current && line.trim()) {
@@ -55,7 +56,7 @@ function MessageBubble({ message, favorite, onFavorite, query }: { message: Mess
   return (
     <div className={`message-row ${mine ? "mine" : "hers"}`}>
       <article className={`bubble ${mine ? "bubble-mine" : "bubble-hers"} ${favorite ? "is-favorite" : ""}`}>
-        <div className="bubble-author">{mine ? "MINATO" : "Gigica"}</div>
+        <div className="bubble-author">{mine ? "MINATO" : CHAT_NAME}</div>
         <div className="bubble-text"><Highlight text={message.text} query={query} /></div>
         <div className="bubble-meta"><span>{message.time}</span><button aria-label={favorite ? "Desfavoritar mensagem" : "Favoritar mensagem"} onClick={onFavorite} className={favorite ? "active" : ""}><Heart size={14} fill={favorite ? "currentColor" : "none"} /></button></div>
       </article>
@@ -106,8 +107,8 @@ export default function Home() {
     <main className="app-shell">
       <section className="chat-card">
         <header className="chat-header">
-          <div className="avatar"><img src={`${ASSET_BASE}gigica.jpg`} alt="Gigica" /></div>
-          <div className="header-copy"><h1 aria-label="Gigica">Gigica</h1><p>04/04/2026</p></div>
+          <div className="avatar"><img src={`${ASSET_BASE}gigica.jpg`} alt={CHAT_NAME} /></div>
+          <div className="header-copy"><h1 aria-label={CHAT_NAME}>{CHAT_NAME}</h1><p>04/04/2026</p></div>
           <div className="header-actions">
             <button className={showSearch ? "header-btn selected" : "header-btn"} onClick={() => { setShowSearch(!showSearch); if (showSearch) setQuery(""); }} aria-label="Pesquisar"><Search size={20} /></button>
             <button className={showFavorites ? "header-btn selected" : "header-btn"} onClick={() => setShowFavorites(!showFavorites)} aria-label="Mostrar favoritos"><Bookmark size={20} fill={showFavorites ? "currentColor" : "none"} /></button>
@@ -124,7 +125,7 @@ export default function Home() {
             </>}
           </div>
         </div>
-        <footer className="chat-footer"><span>arquivo pessoal de Gigica &amp; MINATO</span><span>{messages.length ? `${messages.length.toLocaleString("pt-BR")} mensagens` : ""}</span></footer>
+        <footer className="chat-footer"><span>arquivo pessoal de {CHAT_NAME} &amp; MINATO</span><span>{messages.length ? `${messages.length.toLocaleString("pt-BR")} mensagens` : ""}</span></footer>
       </section>
     </main>
   );
