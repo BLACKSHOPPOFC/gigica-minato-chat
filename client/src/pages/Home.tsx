@@ -11,6 +11,7 @@ type Message = {
 
 const MESSAGE_RE = /^(\d{2}\/\d{2}\/\d{4}) (\d{2}:\d{2}) - (?:(MINATO|[^:]+): )?(.*)$/;
 const FAVORITES_KEY = "gigica-minato-favorites";
+const ASSET_BASE = import.meta.env.BASE_URL;
 
 function parseConversation(raw: string): Message[] {
   const messages: Message[] = [];
@@ -72,7 +73,7 @@ export default function Home() {
   const [resultIndex, setResultIndex] = useState(0);
   const messagesRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { fetch("/conversation.txt").then((r) => r.text()).then((raw) => setMessages(parseConversation(raw))); }, []);
+  useEffect(() => { fetch(`${ASSET_BASE}conversation.txt`).then((r) => r.text()).then((raw) => setMessages(parseConversation(raw))); }, []);
   useEffect(() => { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); }, [favorites]);
   useEffect(() => {
     if (!messages.length) return;
@@ -105,7 +106,7 @@ export default function Home() {
     <main className="app-shell">
       <section className="chat-card">
         <header className="chat-header">
-          <div className="avatar"><img src="/gigica.jpg" alt="Gigica" /></div>
+          <div className="avatar"><img src={`${ASSET_BASE}gigica.jpg`} alt="Gigica" /></div>
           <div className="header-copy"><h1 aria-label="Gigica">Gigica</h1><p>04/04/2026</p></div>
           <div className="header-actions">
             <button className={showSearch ? "header-btn selected" : "header-btn"} onClick={() => { setShowSearch(!showSearch); if (showSearch) setQuery(""); }} aria-label="Pesquisar"><Search size={20} /></button>
@@ -114,7 +115,7 @@ export default function Home() {
         </header>
         {showSearch && <div className="search-bar"><Search size={18} /><input autoFocus placeholder="Pesquisar na conversa..." value={query} onChange={(e) => { setQuery(e.target.value); setResultIndex(0); }} /><span>{query ? `${results.length} resultado${results.length === 1 ? "" : "s"}` : ""}</span>{results.length > 0 && <><button onClick={() => scrollToResult(resultIndex - 1)}><ChevronUp size={17} /></button><button onClick={() => scrollToResult(resultIndex + 1)}><ChevronDown size={17} /></button></>}<button onClick={() => { setQuery(""); setShowSearch(false); }}><X size={17} /></button></div>}
         {showFavorites && <div className="favorite-banner"><Heart size={15} fill="currentColor" /> {favorites.length ? `${favorites.length} mensagem${favorites.length === 1 ? " favorita" : "s favoritas"}` : "Ainda não há mensagens favoritas"}</div>}
-        <div className="chat-wallpaper">
+        <div className="chat-wallpaper" style={{ backgroundImage: `url("${ASSET_BASE}gigica.jpg")` }}>
           <div className="wallpaper-tint" />
           <div className="messages-scroll" ref={messagesRef}>
             {!messages.length ? <div className="loading"><div className="loader" /> preparando nossa conversa...</div> : !visible.length ? <div className="empty-state"><Heart size={28} /><h2>{showFavorites ? "Nenhuma favorita ainda" : "Nada encontrado"}</h2><p>{showFavorites ? "Toque no coração de uma mensagem para guardá-la aqui." : "Tente outra palavra ou frase."}</p></div> : <>
