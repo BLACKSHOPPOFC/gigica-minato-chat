@@ -1,0 +1,1 @@
+window.__MANUS_CONFIG__={"projectId":"hKWZ5AXs9jmywJ9EtUEkTc","oauthPortalUrl":"https://manus.im","apiUrl":"https://forge.manus.ai","apiBrowserKey":"BWeFfyTjokPrXSXTYjL4g4"};
