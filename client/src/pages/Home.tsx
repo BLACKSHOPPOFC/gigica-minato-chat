@@ -84,13 +84,19 @@ export default function Home() {
 
   const results = useMemo(() => query.trim() ? messages.filter((m) => m.text.toLowerCase().includes(query.toLowerCase())) : [], [messages, query]);
   const filtered = useMemo(() => showFavorites ? messages.filter((m) => favorites.includes(m.id)) : messages, [messages, favorites, showFavorites]);
-  const visible = filtered.slice(Math.max(0, filtered.length - visibleCount));
+  const searchTarget = results[resultIndex] ?? results[0];
+  const visible = useMemo(() => {
+    if (query.trim() && searchTarget) {
+      const start = Math.max(0, searchTarget.id - 120);
+      return messages.slice(start, Math.min(messages.length, searchTarget.id + 161));
+    }
+    return filtered.slice(Math.max(0, filtered.length - visibleCount));
+  }, [filtered, messages, query, searchTarget, visibleCount]);
   const toggleFavorite = (id: number) => setFavorites((current) => current.includes(id) ? current.filter((x) => x !== id) : [...current, id]);
   const scrollToResult = (index: number) => {
     const target = results[(index + results.length) % results.length];
     if (!target) return;
     setResultIndex((index + results.length) % results.length);
-    setVisibleCount(Math.max(visibleCount, messages.length - target.id + 40));
     setTimeout(() => document.getElementById(`message-${target.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
   };
 
