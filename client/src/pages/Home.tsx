@@ -100,7 +100,7 @@ export default function Home() {
       <section className="chat-card">
         <header className="chat-header">
           <div className="avatar"><img src="/gigica.jpg" alt="Gigica" /></div>
-          <div className="header-copy"><h1>Gigica</h1><p>nossa conversa, do nosso jeito</p></div>
+          <div className="header-copy"><h1>Gigica</h1><p>04/04/2026</p></div>
           <div className="header-actions">
             <button className={showSearch ? "header-btn selected" : "header-btn"} onClick={() => { setShowSearch(!showSearch); if (showSearch) setQuery(""); }} aria-label="Pesquisar"><Search size={20} /></button>
             <button className={showFavorites ? "header-btn selected" : "header-btn"} onClick={() => setShowFavorites(!showFavorites)} aria-label="Mostrar favoritos"><Bookmark size={20} fill={showFavorites ? "currentColor" : "none"} /></button>
