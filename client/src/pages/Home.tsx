@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Bookmark, ChevronDown, ChevronUp, Heart, Search, X } from "lucide-react";
 
 type Message = {
@@ -70,9 +70,17 @@ export default function Home() {
   const [showFavorites, setShowFavorites] = useState(false);
   const [visibleCount, setVisibleCount] = useState(280);
   const [resultIndex, setResultIndex] = useState(0);
+  const messagesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { fetch("/conversation.txt").then((r) => r.text()).then((raw) => setMessages(parseConversation(raw))); }, []);
   useEffect(() => { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); }, [favorites]);
+  useEffect(() => {
+    if (!messages.length) return;
+    requestAnimationFrame(() => {
+      const container = messagesRef.current;
+      if (container) container.scrollTop = container.scrollHeight;
+    });
+  }, [messages.length]);
 
   const results = useMemo(() => query.trim() ? messages.filter((m) => m.text.toLowerCase().includes(query.toLowerCase())) : [], [messages, query]);
   const filtered = useMemo(() => showFavorites ? messages.filter((m) => favorites.includes(m.id)) : messages, [messages, favorites, showFavorites]);
@@ -102,7 +110,7 @@ export default function Home() {
         {showFavorites && <div className="favorite-banner"><Heart size={15} fill="currentColor" /> {favorites.length ? `${favorites.length} mensagem${favorites.length === 1 ? " favorita" : "s favoritas"}` : "Ainda não há mensagens favoritas"}</div>}
         <div className="chat-wallpaper">
           <div className="wallpaper-tint" />
-          <div className="messages-scroll">
+          <div className="messages-scroll" ref={messagesRef}>
             {!messages.length ? <div className="loading"><div className="loader" /> preparando nossa conversa...</div> : !visible.length ? <div className="empty-state"><Heart size={28} /><h2>{showFavorites ? "Nenhuma favorita ainda" : "Nada encontrado"}</h2><p>{showFavorites ? "Toque no coração de uma mensagem para guardá-la aqui." : "Tente outra palavra ou frase."}</p></div> : <>
               {filtered.length > visible.length && <button className="load-more" onClick={() => setVisibleCount((n) => n + 280)}>carregar mensagens anteriores</button>}
               {visible.map((message) => { const dateChanged = message.date !== lastDate; lastDate = message.date; return <div key={message.id} id={`message-${message.id}`}>{dateChanged && <div className="date-chip">{formatDate(message.date)}</div>}<MessageBubble message={message} favorite={favorites.includes(message.id)} onFavorite={() => toggleFavorite(message.id)} query={query} /></div>; })}
