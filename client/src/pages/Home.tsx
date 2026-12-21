@@ -54,7 +54,7 @@ function MessageBubble({ message, favorite, onFavorite, query }: { message: Mess
   return (
     <div className={`message-row ${mine ? "mine" : "hers"}`}>
       <article className={`bubble ${mine ? "bubble-mine" : "bubble-hers"} ${favorite ? "is-favorite" : ""}`}>
-        <div className="bubble-author">{message.sender}</div>
+        <div className="bubble-author">{mine ? "MINATO" : "Gigica"}</div>
         <div className="bubble-text"><Highlight text={message.text} query={query} /></div>
         <div className="bubble-meta"><span>{message.time}</span><button aria-label={favorite ? "Desfavoritar mensagem" : "Favoritar mensagem"} onClick={onFavorite} className={favorite ? "active" : ""}><Heart size={14} fill={favorite ? "currentColor" : "none"} /></button></div>
       </article>
