@@ -9,7 +9,7 @@ type Message = {
   text: string;
 };
 
-const MESSAGE_RE = /^(\d{2}\/\d{2}\/\d{4}) (\d{2}:\d{2}) - (?:(MINATO|Giovanna): )?(.*)$/;
+const MESSAGE_RE = /^(\d{2}\/\d{2}\/\d{4}) (\d{2}:\d{2}) - (?:(MINATO|Gigica💓|Giovanna): )?(.*)$/;
 const FAVORITES_KEY = "gigica-minato-favorites";
 
 function parseConversation(raw: string): Message[] {
@@ -24,7 +24,7 @@ function parseConversation(raw: string): Message[] {
         id: messages.length,
         date,
         time,
-        sender: sender === "MINATO" ? "MINATO" : sender === "Giovanna" ? "Gigica" : "Sistema",
+        sender: sender === "MINATO" ? "MINATO" : sender === "Gigica💓" || sender === "Giovanna" ? "Gigica" : "Sistema",
         text,
       };
     } else if (current && line.trim()) {
