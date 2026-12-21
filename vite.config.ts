@@ -171,7 +171,9 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === "true" ? "/gigica-minato-chat/" : "/",
+  base: process.env.GITHUB_PAGES === "true"
+    ? process.env.GITHUB_REPOSITORY?.toLowerCase().endsWith(".github.io") ? "/" : "/gigica-minato-chat/"
+    : "/",
   plugins,
   resolve: {
     alias: {
