@@ -52,11 +52,11 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 function MessageBubble({ message, favorite, onFavorite, query }: { message: Message; favorite: boolean; onFavorite: () => void; query: string }) {
   if (message.sender === "Sistema") return <div className="system-note">{message.text}</div>;
-  const mine = message.sender === "MINATO";
+  const mine = message.sender === CHAT_NAME;
   return (
     <div className={`message-row ${mine ? "mine" : "hers"}`}>
       <article className={`bubble ${mine ? "bubble-mine" : "bubble-hers"} ${favorite ? "is-favorite" : ""}`}>
-        <div className="bubble-author">{mine ? "MINATO" : CHAT_NAME}</div>
+        <div className="bubble-author">{mine ? CHAT_NAME : "MINATO"}</div>
         <div className="bubble-text"><Highlight text={message.text} query={query} /></div>
         <div className="bubble-meta"><span>{message.time}</span><button aria-label={favorite ? "Desfavoritar mensagem" : "Favoritar mensagem"} onClick={onFavorite} className={favorite ? "active" : ""}><Heart size={14} fill={favorite ? "currentColor" : "none"} /></button></div>
       </article>
